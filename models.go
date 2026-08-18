@@ -383,7 +383,7 @@ type ItemModifierGroupModel struct {
 }
 
 type ItemSizeModel struct {
-	Prices                   PriceModel               `json:"prices"`
+	Prices                   []PriceModel             `json:"prices"`
 	ItemModifierGroups       []ItemModifierGroupModel `json:"itemModifierGroups"`
 	SKU                      string                   `json:"sku"`
 	SizeCode                 string                   `json:"sizeCode"`
@@ -418,7 +418,7 @@ type MenuItemCategoryModel struct {
 }
 
 type BaseMenuByIdModel struct {
-	ID             string                  `json:"id"`
+	ID             int                     `json:"id"`
 	Name           string                  `json:"name"`
 	Description    string                  `json:"description"`
 	ItemCategories []MenuItemCategoryModel `json:"itemCategories"`
@@ -616,7 +616,7 @@ type CreatedDeliveryOrderModel struct {
 	Discounts                []DiscountsItemOrderModel         `json:"discounts,omitempty"`
 	OrderType                *OrderTypeModel                   `json:"orderType,omitempty"`
 	TerminalGroupID          string                            `json:"terminalGroupId"`
-	ProcessedPaymentsSum     *float64                         `json:"processedPaymentsSum,omitempty"`
+	ProcessedPaymentsSum     *float64                          `json:"processedPaymentsSum,omitempty"`
 }
 
 type ErrorInfoModel struct {
@@ -917,6 +917,7 @@ func (e *EmployeesByOrganizationModel) GetNoActive() []EmployeeItemModel {
 	}
 	return els
 }
+
 type BaseEmployeesModel struct {
 	BaseResponseModel
 	Employees []EmployeesByOrganizationModel `json:"employees,omitempty"`
