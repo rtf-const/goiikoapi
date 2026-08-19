@@ -17,6 +17,7 @@ type IMenu interface {
 	Nomenclature(ctx context.Context, organizationID string, startRevision *int) (*BaseNomenclatureModel, *CustomErrorModel, error)
 	Menu(ctx context.Context) (*BaseMenuModel, *CustomErrorModel, error)
 	MenuByID(ctx context.Context, externalMenuID string, organizationIDs []string, priceCategoryID *string) (*BaseMenuByIdModel, *CustomErrorModel, error)
+	MenuByIDv3(ctx context.Context, externalMenuID string, organizationID string, priceCategoryID *string) (*BaseMenuByIdV3Model, *CustomErrorModel, error)
 }
 
 // IOrders интерфейс для работы с заказами

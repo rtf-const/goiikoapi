@@ -59,3 +59,23 @@ func (m *Menu) MenuByID(ctx context.Context, externalMenuID string, organization
 	if err := json.Unmarshal(body, &out); err != nil { return nil, nil, err }
 	return &out, nil, nil
 }
+
+// MenuByIDv3 получает внешнее меню V3 по id (/api/menu/v3/by_id).
+// В отличие от MenuByID, принимает один organizationId, а не список
+func (m *Menu) MenuByIDv3(ctx context.Context, externalMenuID string, organizationID string, priceCategoryID *string) (*BaseMenuByIdV3Model, *CustomErrorModel, error) {
+	data := map[string]any{
+		"externalMenuId": externalMenuID,
+		"organizationId": organizationID,
+	}
+	if priceCategoryID != nil {
+		data["priceCategoryId"] = *priceCategoryID
+	}
+	body, status, err := m.client.post(ctx, "/api/menu/v3/by_id", data)
+	if err != nil { return nil, nil, err }
+	if msg, ok := DetectAPIError(body); ok {
+		return nil, &CustomErrorModel{ErrorModel: ErrorModel{ErrorDescription: msg}, StatusCode: status}, nil
+	}
+	var out BaseMenuByIdV3Model
+	if err := json.Unmarshal(body, &out); err != nil { return nil, nil, err }
+	return &out, nil, nil
+}

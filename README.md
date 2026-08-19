@@ -136,6 +136,9 @@ tips,       _, _ := cli.Dictionaries.TipsTypes(ctx)
 nom, _, _ := cli.Menu.Nomenclature(ctx, "orgId", nil)
 menu, _, _ := cli.Menu.Menu(ctx)
 menuByID, _, _ := cli.Menu.MenuByID(ctx, "externalMenuId", []string{"orgId"}, nil)
+
+// Внешнее меню V3 (/api/menu/v3/by_id) — принимает один organizationId
+menuV3, _, _ := cli.Menu.MenuByIDv3(ctx, "externalMenuId", "orgId", nil)
 ```
 
 #### Orders / Deliveries

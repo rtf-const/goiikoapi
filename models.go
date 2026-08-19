@@ -424,6 +424,254 @@ type BaseMenuByIdModel struct {
 	ItemCategories []MenuItemCategoryModel `json:"itemCategories"`
 }
 
+// Menu by ID V3 models для /api/menu/v3/by_id
+type MenuV3ImageModel struct {
+	URL       string  `json:"url"`
+	Hash      *string `json:"hash,omitempty"`
+	UpdatedAt *string `json:"updatedAt,omitempty"`
+}
+
+type MenuV3NutritionsModel struct {
+	Fats               float64  `json:"fats"`
+	Proteins           float64  `json:"proteins"`
+	Carbs              float64  `json:"carbs"`
+	Energy             float64  `json:"energy"`
+	SaturatedFattyAcid *float64 `json:"saturatedFattyAcid,omitempty"`
+	Salt               *float64 `json:"salt,omitempty"`
+	Sugar              *float64 `json:"sugar,omitempty"`
+}
+
+type MenuV3RestrictionsModel struct {
+	MinQuantity           float64 `json:"minQuantity"`
+	MaxQuantity           float64 `json:"maxQuantity"`
+	FreeQuantity          float64 `json:"freeQuantity"`
+	DefaultQuantity       float64 `json:"defaultQuantity"`
+	HideIfDefaultQuantity bool    `json:"hideIfDefaultQuantity"`
+}
+
+type MenuV3SizePriceModel struct {
+	SizeID          *string                `json:"sizeId,omitempty"`
+	SizeName        *string                `json:"sizeName,omitempty"`
+	SizeCode        *string                `json:"sizeCode,omitempty"`
+	IsDefault       bool                   `json:"isDefault"`
+	Price           *float64               `json:"price,omitempty"`
+	ButtonImageURL  *string                `json:"buttonImageUrl,omitempty"`
+	Image           *MenuV3ImageModel      `json:"image,omitempty"`
+	IsHidden        bool                   `json:"isHidden"`
+	Weight          float64                `json:"weight"`
+	Nutritions      *MenuV3NutritionsModel `json:"nutritions,omitempty"`
+	MeasureUnitType *string                `json:"measureUnitType,omitempty"` // GRAM, KILOGRAM, MILLILITER, LITER
+	SKU             *string                `json:"sku,omitempty"`
+}
+
+type MenuV3ModifierItemModel struct {
+	ID              string                   `json:"id"`
+	Name            string                   `json:"name"`
+	Description     *string                  `json:"description,omitempty"`
+	Restrictions    *MenuV3RestrictionsModel `json:"restrictions,omitempty"`
+	IsHidden        bool                     `json:"isHidden"`
+	ButtonImageURL  *string                  `json:"buttonImageUrl,omitempty"`
+	Image           *MenuV3ImageModel        `json:"image,omitempty"`
+	Weight          float64                  `json:"weight"`
+	MeasureUnitType *string                  `json:"measureUnitType,omitempty"`
+	Tags            []string                 `json:"tags,omitempty"`
+}
+
+type MenuV3ModifierGroupModel struct {
+	Name                                 string                    `json:"name"`
+	ID                                   *string                   `json:"id,omitempty"`
+	Restrictions                         *MenuV3RestrictionsModel  `json:"restrictions,omitempty"`
+	Items                                []MenuV3ModifierItemModel `json:"items,omitempty"`
+	Splittable                           bool                      `json:"splittable"`
+	IsHidden                             bool                      `json:"isHidden"`
+	ChildModifiersHaveMinMaxRestrictions bool                      `json:"childModifiersHaveMinMaxRestrictions"`
+	SKU                                  *string                   `json:"sku,omitempty"`
+}
+
+type MenuV3ComboSizeModel struct {
+	SizeID         string            `json:"sizeId"`
+	Name           string            `json:"name"`
+	ShortName      *string           `json:"shortName,omitempty"`
+	IsHidden       bool              `json:"isHidden"`
+	ButtonImageURL *string           `json:"buttonImageUrl,omitempty"`
+	Image          *MenuV3ImageModel `json:"image,omitempty"`
+}
+
+type MenuV3ItemModel struct {
+	ProductID        *string                    `json:"productId,omitempty"`
+	Name             string                     `json:"name"`
+	IsHidden         bool                       `json:"isHidden"`
+	Description      *string                    `json:"description,omitempty"`
+	SizePrices       []MenuV3SizePriceModel     `json:"sizePrices,omitempty"`
+	ModifierGroups   []MenuV3ModifierGroupModel `json:"modifierGroups,omitempty"`
+	AllergenGroupIDs []string                   `json:"allergenGroupIds,omitempty"`
+	Labels           []string                   `json:"labels,omitempty"`
+	Tags             []string                   `json:"tags,omitempty"`
+	ItemType         *string                    `json:"itemType,omitempty"`
+	ComboID          *string                    `json:"comboId,omitempty"`
+	SortOrder        *float64                   `json:"sortOrder,omitempty"`
+	Sizes            []MenuV3ComboSizeModel     `json:"sizes,omitempty"`
+}
+
+type MenuV3ItemsGroupModel struct {
+	ID             string            `json:"id"`
+	Name           string            `json:"name"`
+	Description    *string           `json:"description,omitempty"`
+	IsHidden       bool              `json:"isHidden"`
+	Labels         []string          `json:"labels,omitempty"`
+	Tags           []string          `json:"tags,omitempty"`
+	ButtonImageURL *string           `json:"buttonImageUrl,omitempty"`
+	Image          *MenuV3ImageModel `json:"image,omitempty"`
+	ScheduleID     *string           `json:"scheduleId,omitempty"`
+	Items          []MenuV3ItemModel `json:"items,omitempty"`
+}
+
+type MenuV3CustomerTagGroupItemModel struct {
+	CustomerTagGroupID string   `json:"customerTagGroupId"`
+	SelectedTagIDs     []string `json:"selectedTagIds"`
+}
+
+type MenuV3BarcodeInfoModel struct {
+	Barcode           string  `json:"barcode"`
+	Container         *string `json:"container,omitempty"`
+	ProductFiscalCode *string `json:"productFiscalCode,omitempty"`
+}
+
+type MenuV3ProductModel struct {
+	SKU                string                            `json:"sku"`
+	ID                 string                            `json:"id"`
+	ModifierSchemaID   *string                           `json:"modifierSchemaId,omitempty"`
+	ModifierSchemaName *string                           `json:"modifierSchemaName,omitempty"`
+	Type               *string                           `json:"type,omitempty"` // DISH, GOODS, SERVICE, COMBO, PREPARED
+	Splittable         bool                              `json:"splittable"`
+	CanSetOpenPrice    bool                              `json:"canSetOpenPrice"`
+	UseBalanceForSell  bool                              `json:"useBalanceForSell"`
+	MeasureUnit        *string                           `json:"measureUnit,omitempty"`
+	ProductCategoryID  *string                           `json:"productCategoryId,omitempty"`
+	CustomerTagGroups  []MenuV3CustomerTagGroupItemModel `json:"customerTagGroups,omitempty"`
+	PaymentSubjectCode *string                           `json:"paymentSubjectCode,omitempty"`
+	OuterEanCode       *string                           `json:"outerEanCode,omitempty"`
+	IsMarked           bool                              `json:"isMarked"`
+	Barcodes           []MenuV3BarcodeInfoModel          `json:"barcodes,omitempty"`
+	OrderItemType      *string                           `json:"orderItemType,omitempty"` // Product, Compound
+	TaxCategoryID      *string                           `json:"taxCategoryId,omitempty"`
+}
+
+type MenuV3ComboSizePriceModel struct {
+	ComboSizeID   string   `json:"comboSizeId"`
+	ProductSizeID *string  `json:"productSizeId,omitempty"`
+	Price         *float64 `json:"price,omitempty"`
+}
+
+type MenuV3ComboComponentProductModel struct {
+	ProductID               string                      `json:"productId"`
+	SizePrices              []MenuV3ComboSizePriceModel `json:"sizePrices"`
+	ForbiddenModifiers      []string                    `json:"forbiddenModifiers,omitempty"`
+	PriceModificationAmount float64                     `json:"priceModificationAmount"`
+}
+
+type MenuV3ComboComponentGroupModel struct {
+	ID          string                             `json:"id"`
+	Name        string                             `json:"name"`
+	IsMainGroup bool                               `json:"isMainGroup"`
+	SkipStep    bool                               `json:"skipStep"`
+	Products    []MenuV3ComboComponentProductModel `json:"products,omitempty"`
+}
+
+type MenuV3ComboModel struct {
+	ID              string                           `json:"id"`
+	SKU             string                           `json:"sku"`
+	PriceStrategy   *string                          `json:"priceStrategy,omitempty"` // BY_COMPONENT, FIXED
+	ComponentGroups []MenuV3ComboComponentGroupModel `json:"componentGroups"`
+	Labels          []string                         `json:"labels,omitempty"`
+	Tags            []string                         `json:"tags,omitempty"`
+}
+
+type MenuV3SizePriceShortModel struct {
+	SizeID *string  `json:"sizeId,omitempty"`
+	Price  *float64 `json:"price,omitempty"`
+}
+
+type MenuV3ModifierModel struct {
+	SKU                 string                            `json:"sku"`
+	Description         *string                           `json:"description,omitempty"`
+	ID                  string                            `json:"id"`
+	SizePrices          []MenuV3SizePriceShortModel       `json:"sizePrices,omitempty"`
+	Nutritions          *MenuV3NutritionsModel            `json:"nutritions,omitempty"`
+	TaxCategoryID       *string                           `json:"taxCategoryId,omitempty"`
+	IndependentQuantity bool                              `json:"independentQuantity"`
+	ProductCategoryID   *string                           `json:"productCategoryId,omitempty"`
+	CustomerTagGroups   []MenuV3CustomerTagGroupItemModel `json:"customerTagGroups,omitempty"`
+	OuterEanCode        *string                           `json:"outerEanCode,omitempty"`
+	IsMarked            bool                              `json:"isMarked"`
+	PaymentSubjectCode  *string                           `json:"paymentSubjectCode,omitempty"`
+	Barcodes            []MenuV3BarcodeInfoModel          `json:"barcodes,omitempty"`
+	ButtonImageURL      *string                           `json:"buttonImageUrl,omitempty"`
+	AllergenGroupIDs    []string                          `json:"allergenGroupIds,omitempty"`
+	Labels              []string                          `json:"labels,omitempty"`
+	Tags                []string                          `json:"tags,omitempty"`
+}
+
+type MenuV3TaxCategoryModel struct {
+	TaxCategoryModel
+	IsDeleted bool `json:"isDeleted"`
+}
+
+type MenuV3ProductCategoryModel struct {
+	IdNameModel
+	IsDeleted bool `json:"isDeleted"`
+}
+
+type MenuV3AllergenGroupModel struct {
+	AllergenGroupModel
+	IsDeleted bool `json:"isDeleted"`
+}
+
+type MenuV3CustomerTagGroupModel struct {
+	ID                string        `json:"id"`
+	Name              string        `json:"name"`
+	SelectSeveralTags bool          `json:"selectSeveralTags"`
+	Items             []IdNameModel `json:"items,omitempty"`
+}
+
+type MenuV3PeriodModel struct {
+	From     string   `json:"from"`
+	To       string   `json:"to"`
+	WeekDays []string `json:"weekDays"` // monday..sunday
+}
+
+type MenuV3ScheduleModel struct {
+	ID      string              `json:"id"`
+	Name    string              `json:"name"`
+	Periods []MenuV3PeriodModel `json:"periods"`
+}
+
+// MenuV3OverrideTaxCategoryModel налоговые льготы (OverrideTaxesDto)
+type MenuV3OverrideTaxCategoryModel struct {
+	OrderType       string `json:"orderType"`
+	BaseTaxCategory string `json:"baseTaxCategory"`
+	NewTaxCategory  string `json:"newTaxCategory"`
+}
+
+type BaseMenuByIdV3Model struct {
+	ID                string                        `json:"id"`
+	Name              string                        `json:"name"`
+	Description       *string                       `json:"description,omitempty"`
+	ButtonImageURL    *string                       `json:"buttonImageUrl,omitempty"`
+	Image             *MenuV3ImageModel             `json:"image,omitempty"`
+	ItemsGroups       []MenuV3ItemsGroupModel       `json:"itemsGroups,omitempty"`
+	Products          []MenuV3ProductModel          `json:"products,omitempty"`
+	Combos            []MenuV3ComboModel            `json:"combos,omitempty"`
+	Modifiers         []MenuV3ModifierModel         `json:"modifiers,omitempty"`
+	TaxCategories     []MenuV3TaxCategoryModel      `json:"taxCategories,omitempty"`
+	ProductCategories []MenuV3ProductCategoryModel  `json:"productCategories,omitempty"`
+	AllergenGroups    []MenuV3AllergenGroupModel    `json:"allergenGroups,omitempty"`
+	CustomerTagGroups []MenuV3CustomerTagGroupModel `json:"customerTagGroups,omitempty"`
+	Schedules         []MenuV3ScheduleModel         `json:"schedules,omitempty"`
+	// OverrideTaxCategories отсутствует в схеме MenuV3 из OpenAPI-спеки, но реально возвращается API
+	OverrideTaxCategories []MenuV3OverrideTaxCategoryModel `json:"overrideTaxCategories,omitempty"`
+}
+
 // Orders/Deliveries models
 type CustomerModel struct {
 	ID              string  `json:"id"`
